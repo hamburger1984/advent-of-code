@@ -18,28 +18,29 @@ static class Solution
         var lines = input.Split('\n');
 
         var start = lines.First().IndexOf('S');
-        Debug.Assert(start!=-1);
+        Debug.Assert(start != -1);
 
         var splits = 0;
 
         var lasers = new HashSet<int>();
         lasers.Add(start);
 
-        foreach(var l in lines.Skip(1))
+        foreach (var l in lines.Skip(1))
         {
             var nextLaser = l.IndexOf('^');
-            while(nextLaser!=-1)
+            while (nextLaser != -1)
             {
-                if(lasers.Contains(nextLaser)){
+                if (lasers.Contains(nextLaser))
+                {
                     splits++;
                     lasers.Remove(nextLaser);
-                    if(nextLaser > 0)
-                        lasers.Add(nextLaser-1);
-                    if(nextLaser+1 < l.Length)
-                        lasers.Add(nextLaser+1);
+                    if (nextLaser > 0)
+                        lasers.Add(nextLaser - 1);
+                    if (nextLaser + 1 < l.Length)
+                        lasers.Add(nextLaser + 1);
                 }
 
-                nextLaser = l.IndexOf('^', nextLaser+1);
+                nextLaser = l.IndexOf('^', nextLaser + 1);
             }
         }
 
@@ -48,25 +49,13 @@ static class Solution
 
     public static string Part2(string input)
     {
+        var worlds = new HashSet<long>();
 
-        var total = 0;
-        foreach(var l in input.Split('\n').Skip(1))
+        foreach (var l in input.Split('\n').Skip(1))
         {
-            var nextLaser = l.IndexOf('^');
-            while(nextLaser!=-1)
-            {
-                if(lasers.Contains(nextLaser)){
-                    total++;
-                    lasers.Remove(nextLaser);
-                    if(nextLaser > 0)
-                        lasers.Add(nextLaser-1);
-                    if(nextLaser+1 < l.Length)
-                        lasers.Add(nextLaser+1);
-                }
-            }
         }
 
-        return total.ToString();
+        return worlds.Count.ToString();
     }
 }
 
