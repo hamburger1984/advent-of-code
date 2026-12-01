@@ -21,8 +21,10 @@ static class Solution
 
     public static string Part2(string input)
     {
-        // TODO: Implement part 2
-        throw new NotImplementedException();
+        var least_common = input.Split('\n').Where(l => !string.IsNullOrWhiteSpace(l))
+            .CountBy(l => l).OrderBy(p => p.Value).Take(3).Select(p => int.Parse(p.Key)).ToArray();
+        var result = least_common.Aggregate(1, (x, y) => x * y);
+        return result.ToString();
     }
 }
 
@@ -72,8 +74,29 @@ static class Tests
 
     static void TestPart2()
     {
-        const string input = @"TODO: Add example input";
-        const string expected = "TODO";
+        const string input = @"57
+57
+55
+57
+76
+78
+57
+45
+43
+78
+43
+76
+43
+78
+57
+45
+57
+76
+43
+43
+76
+";
+        const string expected = "193050";
 
         var result = Solution.Part2(input);
         if (result != expected)
