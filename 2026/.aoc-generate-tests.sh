@@ -161,38 +161,109 @@ EOF
         ;;
 
     csharp)
-        # Update C# inline tests in Program.cs
+        # Regenerate C# inline tests in Program.cs (supports multiple example pairs per part)
         if [ -f "$DAY_DIR/Program.cs" ]; then
-            # Escape for C# verbatim string
-            CSHARP_INPUT1=""
-            CSHARP_INPUT2=""
+            FILE="$DAY_DIR/Program.cs"
+            MARKER="// Test examples - auto-generated from task description"
+            LINE_COUNT=$(grep -n "^${MARKER}" "$FILE" | head -1 | cut -d: -f1)
+            head -n "$((LINE_COUNT - 1))" "$FILE" > "$FILE.new"
 
-            if [ -n "$PART1_INPUT" ]; then
-                # For C# verbatim strings, escape double quotes
-                CSHARP_INPUT1=$(echo "$PART1_INPUT" | sed 's/"/""/g')
-            fi
+            cat >> "$FILE.new" << 'CSHARP_EOF'
+// Test examples - auto-generated from task description
+#if DEBUG
+static class Tests
+{
+    static readonly (string Input, string Expected)[] Part1Examples =
+    {
+__PART1_EXAMPLES__
+    };
 
-            if [ -n "$PART2_INPUT" ]; then
-                CSHARP_INPUT2=$(echo "$PART2_INPUT" | sed 's/"/""/g')
-            fi
+    static readonly (string Input, string Expected)[] Part2Examples =
+    {
+__PART2_EXAMPLES__
+    };
 
-            # Update Part 1 test
-            if [ -n "$CSHARP_INPUT1" ]; then
-                perl -i -pe 'BEGIN{undef $/;} s/const string input = @"TODO: Add example input";(\s+)const string expected = "TODO";/const string input = @"'"$CSHARP_INPUT1"'";$1const string expected = "'"$PART1_ANSWER"'";/sm' "$DAY_DIR/Program.cs" 2>/dev/null || \
-                sed -i '' '/TestPart1/,/TestPart2/{
-                    s/const string input = @"TODO: Add example input";/const string input = @"'"$(echo "$CSHARP_INPUT1" | sed 's/[\/&]/\\&/g')"'";/
-                    s/const string expected = "TODO";/const string expected = "'"$PART1_ANSWER"'";/
-                }' "$DAY_DIR/Program.cs"
-            fi
+    public static void RunTests()
+    {
+        RunPart1Tests();
+        RunPart2Tests();
+        Console.WriteLine("All tests passed!");
+    }
 
-            # Update Part 2 test
-            if [ -n "$CSHARP_INPUT2" ]; then
-                perl -i -0pe 's/(TestPart2.*?const string input = @")[^"]*(".*?const string expected = ")[^"]*(")/\1'"$CSHARP_INPUT2"'\2'"$PART2_ANSWER"'\3/s' "$DAY_DIR/Program.cs" 2>/dev/null || \
-                sed -i '' '/TestPart2/,/^[[:space:]]*}[[:space:]]*$/{
-                    s/const string input = @"TODO: Add example input";/const string input = @"'"$(echo "$CSHARP_INPUT2" | sed 's/[\/&]/\\&/g')"'";/
-                    s/const string expected = "TODO";/const string expected = "'"$PART2_ANSWER"'";/
-                }' "$DAY_DIR/Program.cs"
-            fi
+    static void RunPart1Tests()
+    {
+        for (int i = 0; i < Part1Examples.Length; i++)
+        {
+            var input = Part1Examples[i].Input;
+            var expected = Part1Examples[i].Expected;
+            var result = Solution.Part1(input);
+            if (result != expected)
+                throw new Exception($"Part 1 test failed: expected '{expected}', got '{result}'");
+
+            Console.WriteLine("✓ Part 1 test passed");
+        }
+    }
+
+    static void RunPart2Tests()
+    {
+        for (int i = 0; i < Part2Examples.Length; i++)
+        {
+            var input = Part2Examples[i].Input;
+            var expected = Part2Examples[i].Expected;
+            var result = Solution.Part2(input);
+            if (result != expected)
+                throw new Exception($"Part 2 test failed: expected '{expected}', got '{result}'");
+
+            Console.WriteLine("✓ Part 2 test passed");
+        }
+    }
+}
+#endif
+CSHARP_EOF
+
+            PART1_BODY_FILE=$(mktemp)
+            PART2_BODY_FILE=$(mktemp)
+            printf '%s' "$EXAMPLES_JSON" | python3 -c '
+import sys, json
+data = json.load(sys.stdin)
+bodies = {}
+for part in ("part1", "part2"):
+    lines = []
+    for ex in data.get(part) or []:
+        inp = ex.get("input") or ""
+        ans = ex.get("answer") or ""
+        vs = "@\"" + inp.replace("\"", "\"\"") + "\""
+        lines.append("        (" + vs + ", \"" + ans + "\"),")
+    body = "\n".join(lines)
+    if body:
+        body += "\n"
+    bodies[part] = body
+with open("'"$PART1_BODY_FILE"'", "w") as f:
+    f.write(bodies.get("part1", ""))
+with open("'"$PART2_BODY_FILE"'", "w") as f:
+    f.write(bodies.get("part2", ""))
+'
+
+            awk -v p1_file="$PART1_BODY_FILE" -v p2_file="$PART2_BODY_FILE" '
+                { lines[++n] = $0 }
+                END {
+                    for (i = 1; i <= n; i++) {
+                        if (lines[i] == "__PART1_EXAMPLES__") {
+                            while ((getline line < p1_file) > 0) print line
+                            close(p1_file)
+                            continue
+                        }
+                        if (lines[i] == "__PART2_EXAMPLES__") {
+                            while ((getline line < p2_file) > 0) print line
+                            close(p2_file)
+                            continue
+                        }
+                        print lines[i]
+                    }
+                }
+            ' "$FILE.new" > "$DAY_DIR/Program.cs"
+            rm -f "$FILE.new"
+            rm -f "$PART1_BODY_FILE" "$PART2_BODY_FILE"
 
             echo "✓ Tests updated in Program.cs"
         fi
