@@ -62,6 +62,7 @@ cd csharp
 | Day | C# | Zig | Julia |
 |-----|----|----|-------|
 | 1   | ✅ | ⬜ | ⬜     |
+| 2   | 🟡 | ⬜ | ⬜     |
 
 Legend: ⬜ Not started | 🟡 Part 1 | ✅ Complete
 
