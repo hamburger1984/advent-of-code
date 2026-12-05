@@ -49,13 +49,14 @@ case "$cmd" in
         echo "Created task file: $task_path"
         ;;
     update)
-        if [ -z "$task_file" ]; then
-            echo "Error: task-file required for update" >&2
-            exit 1
+        if [ -n "$task_file" ]; then
+            mkdir -p "$(dirname "$task_path")"
+            cp "$task_file" "$task_path"
+            echo "Updated task file: $task_path"
+        else
+            "$SCRIPT_DIR/.aoc-fetch.sh" "$day" task > "$task_path"
+            echo "Updated task file: $task_path"
         fi
-        mkdir -p "$(dirname "$task_path")"
-        cp "$task_file" "$task_path"
-        echo "Updated task file: $task_path"
         ;;
     commit)
         git -C "$REPO_ROOT" add -- "2026/${language}/day-${day}/task.txt"
