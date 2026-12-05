@@ -1,0 +1,60 @@
+#!/bin/bash
+
+# Advent of Code 2026 - Task workflow helper
+# Create, update, and commit task files for different languages and days
+# from the root of the 2026 folder.
+
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(dirname "$SCRIPT_DIR")"
+
+usage() {
+    echo "Usage: $0 <command> <day> <language> [task-file]"
+    echo ""
+    echo "Commands:"
+    echo "  create <day> <language> [task-file]   Create task.txt for a day"
+    echo "  update <day> <language> [task-file]   Update task.txt for a day"
+    echo "  commit <day> <language> [message]     Commit task.txt for a day"
+    exit 1
+}
+
+if [ -z "$1" ]; then
+    usage
+fi
+
+cmd=$1
+shift
+day=$1
+language=$2
+task_file=${3:-}
+task_path="${SCRIPT_DIR}/${language}/day-${day}/task.txt"
+
+case "$cmd" in
+    create)
+        mkdir -p "$(dirname "$task_path")"
+        if [ -n "$task_file" ]; then
+            cp "$task_file" "$task_path"
+        else
+            printf 'TODO: Add problem description from Advent of Code\n' > "$task_path"
+        fi
+        echo "Created task file: $task_path"
+        ;;
+    update)
+        if [ -z "$task_file" ]; then
+            echo "Error: task-file required for update" >&2
+            exit 1
+        fi
+        mkdir -p "$(dirname "$task_path")"
+        cp "$task_file" "$task_path"
+        echo "Updated task file: $task_path"
+        ;;
+    commit)
+        git -C "$REPO_ROOT" add -- "2026/${language}/day-${day}/task.txt"
+        git -C "$REPO_ROOT" commit -m "${3:-"Update task for day ${day} in ${language}"}" -- "2026/${language}/day-${day}/task.txt"
+        echo "Committed task file: 2026/${language}/day-${day}/task.txt"
+        ;;
+    *)
+        usage
+        ;;
+esac
