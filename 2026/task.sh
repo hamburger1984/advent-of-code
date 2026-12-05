@@ -32,11 +32,16 @@ task_path="${SCRIPT_DIR}/${language}/day-${day}/task.txt"
 
 case "$cmd" in
     create)
-        mkdir -p "$(dirname "$task_path")"
+        task_dir="${SCRIPT_DIR}/${language}/day-${day}"
+        if [ ! -d "$task_dir" ]; then
+            mkdir -p "$task_dir"
+            cp -r "${SCRIPT_DIR}/${language}/template/." "$task_dir/"
+        fi
+        task_path="${task_dir}/task.txt"
         if [ -n "$task_file" ]; then
             cp "$task_file" "$task_path"
         else
-            printf 'TODO: Add problem description from Advent of Code\n' > "$task_path"
+            "$SCRIPT_DIR/.aoc-fetch.sh" "$day" task > "$task_path"
         fi
         echo "Created task file: $task_path"
         ;;
