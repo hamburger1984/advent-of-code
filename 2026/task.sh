@@ -28,21 +28,24 @@ shift
 day=$1
 language=$2
 task_file=${3:-}
+
 task_path="${SCRIPT_DIR}/${language}/day-${day}/task.txt"
 
 case "$cmd" in
     create)
-        task_dir="${SCRIPT_DIR}/${language}/day-${day}"
-        if [ ! -d "$task_dir" ]; then
-            mkdir -p "$task_dir"
-            cp -r "${SCRIPT_DIR}/${language}/template/." "$task_dir/"
+        create_script="${SCRIPT_DIR}/${language}/create-day.sh"
+        if [ ! -f "$create_script" ]; then
+            echo "Error: create-day script not found for language: ${language}" >&2
+            exit 1
         fi
-        task_path="${task_dir}/task.txt"
+        cd "${SCRIPT_DIR}/${language}"
         if [ -n "$task_file" ]; then
-            cp "$task_file" "$task_path"
+            "$create_script" "$day" --task-file "$task_file"
         else
-            "$SCRIPT_DIR/.aoc-fetch.sh" "$day" task > "$task_path"
+            "$create_script" "$day" --fetch
         fi
+        cd - >/dev/null 2>&1 || true
+        task_path="${SCRIPT_DIR}/${language}/day-${day}/task.txt"
         echo "Created task file: $task_path"
         ;;
     update)
