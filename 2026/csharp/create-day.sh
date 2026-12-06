@@ -27,8 +27,12 @@ cp -r template "$DAY_DIR"
 # Rename project file
 mv "$DAY_DIR/Day.csproj" "$DAY_DIR/Day${DAY}.csproj"
 
-# Add to solution
-dotnet sln add "$DAY_DIR/Day${DAY}.csproj"
+# Add to solution, if not already there
+if dotnet sln list 2>/dev/null | grep -q "Day${DAY}.csproj"; then
+    echo "✓ Day${DAY} project already in solution"
+else
+    dotnet sln add "$DAY_DIR/Day${DAY}.csproj"
+fi
 
 # Fetch input and task if requested, or use pasted task content
 if [ -n "$TASK_FILE" ]; then
