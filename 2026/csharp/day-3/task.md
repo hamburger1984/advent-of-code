@@ -77,12 +77,11 @@ These maps each contain two squares:
 ```
 
 ```
-`.##..
+.##..
 .##.#
 .....
 #.##.
 ..##.
-`
 ```
 
 This map contains `_5_` squares (four small and one large):
