@@ -19,10 +19,10 @@ if [ $# -lt 1 ]; then
     echo "Usage: $0 <task-file> [part] [--input-only]"
     echo ""
     echo "Examples:"
-    echo "  $0 zig/day-1/task.txt 1              # Parse Part 1"
-    echo "  $0 zig/day-1/task.txt 2              # Parse Part 2"
-    echo "  $0 zig/day-1/task.txt all            # Parse both (JSON)"
-    echo "  $0 zig/day-1/task.txt 1 --input-only # Just extract input"
+    echo "  $0 zig/day-1/task.md 1              # Parse Part 1"
+    echo "  $0 zig/day-1/task.md 2              # Parse Part 2"
+    echo "  $0 zig/day-1/task.md all            # Parse both (JSON)"
+    echo "  $0 zig/day-1/task.md 1 --input-only # Just extract input"
     exit 1
 fi
 

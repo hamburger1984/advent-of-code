@@ -24,7 +24,7 @@ cd csharp
 # Create day + use pasted task content (no network required)
 ./create-day.sh 1 --task-file task.md
 
-# Create day manually (edit task.txt / input.txt yourself)
+# Create day manually (edit task.md / input.txt yourself)
 ./create-day.sh 1
 ```
 
@@ -45,15 +45,15 @@ cd csharp
 ```
 2026/
 ├── .aoc-fetch.sh         # Fetch task/input from adventofcode.com
-├── .aoc-paste-task.sh    # Save pasted task content -> task.txt
-├── .aoc-update-task.sh   # Fetch Part 2 task -> task.txt
+├── .aoc-paste-task.sh    # Save pasted task content -> task.md
+├── .aoc-update-task.sh   # Fetch Part 2 task -> task.md
 ├── .aoc-parse-examples.sh
 ├── .aoc-generate-tests.sh
 ├── .gitignore
 ├── AOC_FETCH_SETUP.md
 ├── csharp/  zig/  julia/
 │   ├── create-day.sh     # ./create-day.sh <day> [--fetch] [--task-file <path>]
-│   └── template/         # day skeleton (input.txt, task.txt, solution stubs)
+│   └── template/         # day skeleton (input.txt, task.md, solution stubs)
 └── day-N/                # Created per day (e.g. csharp/day-1)
 ```
 

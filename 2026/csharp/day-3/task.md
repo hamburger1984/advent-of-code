@@ -39,10 +39,10 @@ For example, each of these small maps contains one square:
 
 ```
 `#.###
-._#_#._#_
+.##.#
 ##.##
 .#.#.
-._#_#._#_
+.##.#
 `
 ```
 

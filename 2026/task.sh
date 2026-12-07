@@ -13,9 +13,9 @@ usage() {
     echo "Usage: $0 <command> <day> <language> [task-file]"
     echo ""
     echo "Commands:"
-    echo "  create <day> <language> [task-file]   Create task.txt for a day"
-    echo "  update <day> <language> [task-file]   Update task.txt for a day"
-    echo "  commit <day> <language> [message]     Commit task.txt for a day"
+    echo "  create <day> <language> [task-file]   Create task.md for a day"
+    echo "  update <day> <language> [task-file]   Update task.md for a day"
+    echo "  commit <day> <language> [message]     Commit task.md for a day"
     exit 1
 }
 
@@ -29,7 +29,7 @@ day=$1
 language=$2
 task_file=${3:-}
 
-task_path="${SCRIPT_DIR}/${language}/day-${day}/task.txt"
+task_path="${SCRIPT_DIR}/${language}/day-${day}/task.md"
 
 case "$cmd" in
     create)
@@ -45,7 +45,7 @@ case "$cmd" in
             "$create_script" "$day" --fetch
         fi
         cd - >/dev/null 2>&1 || true
-        task_path="${SCRIPT_DIR}/${language}/day-${day}/task.txt"
+        task_path="${SCRIPT_DIR}/${language}/day-${day}/task.md"
         echo "Created task file: $task_path"
         ;;
     update)
@@ -59,9 +59,9 @@ case "$cmd" in
         fi
         ;;
     commit)
-        git -C "$REPO_ROOT" add -- "2026/${language}/day-${day}/task.txt"
-        git -C "$REPO_ROOT" commit -m "${3:-"Update task for day ${day} in ${language}"}" -- "2026/${language}/day-${day}/task.txt"
-        echo "Committed task file: 2026/${language}/day-${day}/task.txt"
+        git -C "$REPO_ROOT" add -- "2026/${language}/day-${day}/task.md"
+        git -C "$REPO_ROOT" commit -m "${3:-"Update task for day ${day} in ${language}"}" -- "2026/${language}/day-${day}/task.md"
+        echo "Committed task file: 2026/${language}/day-${day}/task.md"
         ;;
     *)
         usage

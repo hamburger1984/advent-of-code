@@ -29,7 +29,7 @@ if [ -n "$TASK_FILE" ]; then
         echo "Error: Task file not found: $TASK_FILE"
         exit 1
     fi
-    cp "$TASK_FILE" "$DAY_DIR/task.txt"
+    cp "$TASK_FILE" "$DAY_DIR/task.md"
     echo "✓ Task copied from pasted content: $TASK_FILE"
 elif [ "$FETCH_DATA" = "--fetch" ]; then
     INPUT_CACHE="${CACHE_DIR}/day${DAY}_input.txt"
@@ -52,16 +52,16 @@ elif [ "$FETCH_DATA" = "--fetch" ]; then
 
     if [ -f "$TASK_CACHE" ]; then
         echo "✓ Using cached task (shared across all languages)"
-        "$FETCH_SCRIPT" "$DAY" task > "$DAY_DIR/task.txt" 2>/dev/null || \
+        "$FETCH_SCRIPT" "$DAY" task > "$DAY_DIR/task.md" 2>/dev/null || \
         (sed 's/<[^>]*>//g' "$TASK_CACHE" | \
         sed 's/&lt;/</g; s/&gt;/>/g; s/&amp;/\&/g; s/&quot;/"/g; s/&#39;/'"'"'/g' | \
         sed 's/^[[:space:]]*//; s/[[:space:]]*$//' | \
-        grep -v '^$' > "$DAY_DIR/task.txt" || true)
+        grep -v '^$' > "$DAY_DIR/task.md" || true)
     elif [ -f "$FETCH_SCRIPT" ]; then
         echo "Fetching task from Advent of Code..."
         if TASK=$("$FETCH_SCRIPT" "$DAY" task 2>/dev/null); then
-            echo "$TASK" > "$DAY_DIR/task.txt"
-            echo "✓ Task saved to $DAY_DIR/task.txt"
+            echo "$TASK" > "$DAY_DIR/task.md"
+            echo "✓ Task saved to $DAY_DIR/task.md"
         else
             echo "⚠ Failed to fetch task"
         fi
@@ -72,7 +72,7 @@ fi
 
 echo ""
 echo "Done! $DAY_DIR created"
-[ -z "$TASK_FILE" ] && [ -z "$FETCH_DATA" ] && echo "  Edit $DAY_DIR/input.txt and $DAY_DIR/task.txt"
+[ -z "$TASK_FILE" ] && [ -z "$FETCH_DATA" ] && echo "  Edit $DAY_DIR/input.txt and $DAY_DIR/task.md"
 echo ""
 echo "To run:"
 echo "  julia day-${DAY}/src/solution.jl"

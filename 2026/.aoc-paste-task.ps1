@@ -1,4 +1,4 @@
-# Helper script to save pasted task content to task.txt (PowerShell)
+# Helper script to save pasted task content to task.md (PowerShell)
 # Usage: .\.aoc-paste-task.ps1 <day> <language> [-TaskFile <path>]
 
 param(
@@ -19,8 +19,8 @@ if (-not $Day -or -not $Language) {
 Usage: .\.aoc-paste-task.ps1 <day> <language> [-TaskFile <path>]
 
 Examples:
-  .\.aoc-paste-task.ps1 5 zig      # Save pasted task content to zig\day-5\task.txt (from stdin)
-  .\.aoc-paste-task.ps1 5 csharp -TaskFile task.txt  # Save pasted task content from file
+  .\.aoc-paste-task.ps1 5 zig      # Save pasted task content to zig\day-5\task.md (from stdin)
+  .\.aoc-paste-task.ps1 5 csharp -TaskFile task.md  # Save pasted task content from file
 "@
     exit 1
 }
@@ -58,6 +58,6 @@ if ([string]::IsNullOrWhiteSpace($taskContent)) {
     exit 1
 }
 
-Set-Content -Path (Join-Path $DAY_DIR "task.txt") -Value $taskContent -NoNewline
+Set-Content -Path (Join-Path $DAY_DIR "task.md") -Value $taskContent -NoNewline
 
-Write-Host "Task saved to $DAY_DIR\task.txt"
+Write-Host "Task saved to $DAY_DIR\task.md"

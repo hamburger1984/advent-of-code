@@ -1,11 +1,11 @@
 #!/bin/bash
 
-# Helper script to save pasted task content to task.txt
+# Helper script to save pasted task content to task.md
 # Usage: ./.aoc-paste-task.sh <day> <language> [task-file]
 #
 # Task content can be pasted from the Advent of Code website, a chat
 # message, an email, or any other source. Reads from a file (or stdin)
-# and writes it to <language>/day-<day>/task.txt
+# and writes it to <language>/day-<day>/task.md
 
 set -e
 
@@ -22,8 +22,8 @@ if [ $# -lt 2 ]; then
     echo "Usage: $0 <day> <language> [task-file]"
     echo ""
     echo "Examples:"
-    echo "  $0 5 zig      # Save pasted task content to zig/day-5/task.txt (from stdin)"
-    echo "  $0 5 csharp ~/Downloads/day5-task.txt  # Save pasted task content from file"
+    echo "  $0 5 zig      # Save pasted task content to zig/day-5/task.md (from stdin)"
+    echo "  $0 5 csharp ~/Downloads/day5-task.md  # Save pasted task content from file"
     echo ""
     echo "Task content can be pasted from the Advent of Code website, a chat,"
     echo "an email, or any other source. If no task-file is given, the script"
@@ -78,6 +78,6 @@ if [ -z "$TASK_CONTENT" ]; then
     exit 1
 fi
 
-echo "$TASK_CONTENT" > "$DAY_DIR/task.txt"
+echo "$TASK_CONTENT" > "$DAY_DIR/task.md"
 
-echo -e "${GREEN}✓ Task saved to $DAY_DIR/task.txt${NC}"
+echo -e "${GREEN}✓ Task saved to $DAY_DIR/task.md${NC}"

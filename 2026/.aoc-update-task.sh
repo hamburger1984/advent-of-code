@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Helper script to update task.txt with Part 2 after solving Part 1
+# Helper script to update task.md with Part 2 after solving Part 1
 # Usage: ./.aoc-update-task.sh <day> <language>
 
 FETCH_SCRIPT="$(dirname "$0")/.aoc-fetch.sh"
@@ -17,9 +17,9 @@ if [ $# -lt 2 ]; then
     echo "Usage: $0 <day> <language>"
     echo ""
     echo "Examples:"
-    echo "  $0 5 zig      # Update zig/day-5/task.txt with Part 2"
-    echo "  $0 5 csharp   # Update csharp/day-5/task.txt with Part 2"
-    echo "  $0 5 go       # Update go/day-5/task.txt with Part 2"
+    echo "  $0 5 zig      # Update zig/day-5/task.md with Part 2"
+    echo "  $0 5 csharp   # Update csharp/day-5/task.md with Part 2"
+    echo "  $0 5 go       # Update go/day-5/task.md with Part 2"
     echo ""
     echo "Run this after you've correctly solved Part 1 and Part 2 is available"
     exit 1
@@ -45,8 +45,8 @@ if [ -f "$FETCH_SCRIPT" ]; then
         echo -e "${GREEN}✓ Using cached Part 2 task${NC}"
     fi
     if TASK=$("$FETCH_SCRIPT" "$DAY" task2 2>/dev/null); then
-        echo "$TASK" > "$DAY_DIR/task.txt"
-        echo -e "${GREEN}✓ Updated $DAY_DIR/task.txt with Part 2${NC}"
+        echo "$TASK" > "$DAY_DIR/task.md"
+        echo -e "${GREEN}✓ Updated $DAY_DIR/task.md with Part 2${NC}"
     else
         echo -e "${YELLOW}⚠ Could not fetch Part 2. Have you solved Part 1 yet?${NC}"
         echo ""

@@ -222,7 +222,7 @@ target/criterion/
 # Don't commit actual puzzle inputs or solutions
 # (uncomment if you want to keep solutions private)
 # */input.txt
-# */task.txt
+# */task.md
 
 # Scratch/test files
 scratch/

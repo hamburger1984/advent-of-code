@@ -40,7 +40,7 @@ if [ -n "$TASK_FILE" ]; then
         echo "Error: Task file not found: $TASK_FILE"
         exit 1
     fi
-    cp "$TASK_FILE" "$DAY_DIR/task.txt"
+    cp "$TASK_FILE" "$DAY_DIR/task.md"
     echo "✓ Task copied from pasted content: $TASK_FILE"
 elif [ "$FETCH_DATA" = "--fetch" ]; then
     # Check if already cached (from another language)
@@ -65,16 +65,16 @@ elif [ "$FETCH_DATA" = "--fetch" ]; then
     if [ -f "$TASK_CACHE" ]; then
         echo "✓ Using cached task (shared across all languages)"
         # Use the fetch script to properly format the task
-        "$FETCH_SCRIPT" "$DAY" task > "$DAY_DIR/task.txt" 2>/dev/null || \
+        "$FETCH_SCRIPT" "$DAY" task > "$DAY_DIR/task.md" 2>/dev/null || \
         (sed 's/<[^>]*>//g' "$TASK_CACHE" | \
         sed 's/&lt;/</g; s/&gt;/>/g; s/&amp;/\&/g; s/&quot;/"/g; s/&#39;/'"'"'/g' | \
         sed 's/^[[:space:]]*//; s/[[:space:]]*$//' | \
-        grep -v '^$' > "$DAY_DIR/task.txt" || true)
+        grep -v '^$' > "$DAY_DIR/task.md" || true)
     elif [ -f "$FETCH_SCRIPT" ]; then
         echo "Fetching task from Advent of Code..."
         if TASK=$("$FETCH_SCRIPT" "$DAY" task 2>/dev/null); then
-            echo "$TASK" > "$DAY_DIR/task.txt"
-            echo "✓ Task saved to $DAY_DIR/task.txt"
+            echo "$TASK" > "$DAY_DIR/task.md"
+            echo "✓ Task saved to $DAY_DIR/task.md"
         else
             echo "⚠ Failed to fetch task"
         fi
@@ -83,13 +83,13 @@ elif [ "$FETCH_DATA" = "--fetch" ]; then
     fi
 
     # Generate tests from examples if task was fetched
-    if [ -f "$DAY_DIR/task.txt" ]; then
+    if [ -f "$DAY_DIR/task.md" ]; then
         PARSE_SCRIPT="../.aoc-parse-examples.sh"
         GEN_SCRIPT="../.aoc-generate-tests.sh"
 
         if [ -f "$PARSE_SCRIPT" ] && [ -f "$GEN_SCRIPT" ]; then
             echo "Generating tests from examples..."
-            EXAMPLES=$("$PARSE_SCRIPT" "$DAY_DIR/task.txt" all 2>/dev/null)
+            EXAMPLES=$("$PARSE_SCRIPT" "$DAY_DIR/task.md" all 2>/dev/null)
             if [ $? -eq 0 ] && [ -n "$EXAMPLES" ]; then
                 "$GEN_SCRIPT" csharp "$DAY_DIR" "$EXAMPLES" 2>/dev/null && echo "✓ Tests generated with example data"
             fi
@@ -99,7 +99,7 @@ fi
 
 echo ""
 echo "Done! $DAY_DIR created and added to solution"
-[ -z "$TASK_FILE" ] && [ -z "$FETCH_DATA" ] && echo "  Edit $DAY_DIR/input.txt and $DAY_DIR/task.txt"
+[ -z "$TASK_FILE" ] && [ -z "$FETCH_DATA" ] && echo "  Edit $DAY_DIR/input.txt and $DAY_DIR/task.md"
 echo ""
 echo "To run:"
 echo "  cd $DAY_DIR && dotnet run"

@@ -58,7 +58,7 @@ if ($TaskFile) {
         Write-ColorOutput "Error: Task file not found: $TaskFile" Red
         exit 1
     }
-    Copy-Item -Path $TaskFile -Destination "$DAY_DIR\task.txt"
+    Copy-Item -Path $TaskFile -Destination "$DAY_DIR\task.md"
     Write-Host "Task copied from pasted content: $TaskFile"
 }
 elseif ($Fetch) {
@@ -96,7 +96,7 @@ elseif ($Fetch) {
         try {
             $task = & $FETCH_SCRIPT -Day $Day -Mode task 2>$null
             if ($task) {
-                Set-Content -Path "$DAY_DIR\task.txt" -Value $task
+                Set-Content -Path "$DAY_DIR\task.md" -Value $task
             }
         }
         catch {
@@ -108,7 +108,7 @@ elseif ($Fetch) {
             $text = $text -replace '&amp;', '&'
             $text = $text -replace '&quot;', '"'
             $text = $text -replace '&#39;', "'"
-            Set-Content -Path "$DAY_DIR\task.txt" -Value $text.Trim()
+            Set-Content -Path "$DAY_DIR\task.md" -Value $text.Trim()
         }
     }
     elseif (Test-Path $FETCH_SCRIPT) {
@@ -116,8 +116,8 @@ elseif ($Fetch) {
         try {
             $task = & $FETCH_SCRIPT -Day $Day -Mode task 2>$null
             if ($task) {
-                Set-Content -Path "$DAY_DIR\task.txt" -Value $task
-                Write-ColorOutput "Task saved to $DAY_DIR\task.txt" Green
+                Set-Content -Path "$DAY_DIR\task.md" -Value $task
+                Write-ColorOutput "Task saved to $DAY_DIR\task.md" Green
             }
             else {
                 Write-ColorOutput "Failed to fetch task" Yellow
@@ -132,19 +132,19 @@ elseif ($Fetch) {
     }
 
     # Extract examples from task if available
-    if (Test-Path "$DAY_DIR\task.txt") {
+    if (Test-Path "$DAY_DIR\task.md") {
         $PARSE_SCRIPT = Join-Path $PSScriptRoot "..\\.aoc-parse-examples.ps1"
 
         if (Test-Path $PARSE_SCRIPT) {
             Write-Host "Extracting examples from task..."
             try {
-                $exampleInput = & $PARSE_SCRIPT -TaskFile "$DAY_DIR\task.txt" -Part 1 -InputOnly 2>$null
+                $exampleInput = & $PARSE_SCRIPT -TaskFile "$DAY_DIR\task.md" -Part 1 -InputOnly 2>$null
                 if ($exampleInput) {
                     Set-Content -Path "$DAY_DIR\example.txt" -Value $exampleInput -Encoding UTF8
                     Write-ColorOutput "Example input saved to $DAY_DIR\example.txt" Green
 
                     # Also try to get the expected answer
-                    $examplesJson = & $PARSE_SCRIPT -TaskFile "$DAY_DIR\task.txt" -Part 1 2>$null
+                    $examplesJson = & $PARSE_SCRIPT -TaskFile "$DAY_DIR\task.md" -Part 1 2>$null
                     if ($examplesJson) {
                         $examples = $examplesJson | ConvertFrom-Json
                         if ($examples -and $examples.Count -gt 0 -and $examples[0].answer -ne "UNKNOWN") {
@@ -164,7 +164,7 @@ elseif ($Fetch) {
 Write-Host ""
 Write-Host "Done! $DAY_DIR created and added to solution" -ForegroundColor Green
 if (-not $TaskFile -and -not $Fetch) {
-    Write-Host "  Edit $DAY_DIR\input.txt and $DAY_DIR\task.txt"
+    Write-Host "  Edit $DAY_DIR\input.txt and $DAY_DIR\task.md"
 }
 Write-Host ""
 Write-Host "To run:"

@@ -20,10 +20,10 @@ if (-not $TaskFile) {
 Usage: .\.aoc-parse-examples.ps1 <task-file> [part] [-InputOnly]
 
 Examples:
-  .\.aoc-parse-examples.ps1 csharp/day-1/task.txt 1              # Parse Part 1
-  .\.aoc-parse-examples.ps1 csharp/day-1/task.txt 2              # Parse Part 2
-  .\.aoc-parse-examples.ps1 csharp/day-1/task.txt all            # Parse both (JSON)
-  .\.aoc-parse-examples.ps1 csharp/day-1/task.txt 1 -InputOnly   # Just extract input
+  .\.aoc-parse-examples.ps1 csharp/day-1/task.md 1              # Parse Part 1
+  .\.aoc-parse-examples.ps1 csharp/day-1/task.md 2              # Parse Part 2
+  .\.aoc-parse-examples.ps1 csharp/day-1/task.md all            # Parse both (JSON)
+  .\.aoc-parse-examples.ps1 csharp/day-1/task.md 1 -InputOnly   # Just extract input
 "@
     exit 1
 }

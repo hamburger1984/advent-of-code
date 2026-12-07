@@ -79,7 +79,7 @@ This will:
 1. Create the day directory from template
 2. Automatically fetch puzzle input
 3. Automatically fetch puzzle description
-4. Save both to `input.txt` and `task.txt`
+4. Save both to `input.txt` and `task.md`
 
 ### Manual Fetching
 
@@ -90,7 +90,7 @@ You can also fetch data manually:
 ./.aoc-fetch.sh 5 input > zig/day-5/input.txt
 
 # Fetch just the Part 1 task description
-./.aoc-fetch.sh 5 task > zig/day-5/task.txt
+./.aoc-fetch.sh 5 task > zig/day-5/task.md
 
 # Fetch both input and Part 1 task (separated by ---TASK---)
 ./.aoc-fetch.sh 5 both
@@ -102,18 +102,18 @@ After you solve Part 1 correctly and submit your answer, Part 2 becomes availabl
 
 ```bash
 # From the 2026 directory
-./.aoc-update-task.sh 5 zig      # Updates zig/day-5/task.txt
-./.aoc-update-task.sh 5 csharp   # Updates csharp/day-5/task.txt
-./.aoc-update-task.sh 5 go       # Updates go/day-5/task.txt
-./.aoc-update-task.sh 5 dingo    # Updates dingo/day-5/task.txt
-./.aoc-update-task.sh 5 swift    # Updates swift/day-5/task.txt
-./.aoc-update-task.sh 5 kotlin   # Updates kotlin/day-5/task.txt
+./.aoc-update-task.sh 5 zig      # Updates zig/day-5/task.md
+./.aoc-update-task.sh 5 csharp   # Updates csharp/day-5/task.md
+./.aoc-update-task.sh 5 go       # Updates go/day-5/task.md
+./.aoc-update-task.sh 5 dingo    # Updates dingo/day-5/task.md
+./.aoc-update-task.sh 5 swift    # Updates swift/day-5/task.md
+./.aoc-update-task.sh 5 kotlin   # Updates kotlin/day-5/task.md
 ```
 
 Or fetch Part 2 manually:
 
 ```bash
-./.aoc-fetch.sh 5 task2 > zig/day-5/task.txt
+./.aoc-fetch.sh 5 task2 > zig/day-5/task.md
 ```
 
 **Note:** Part 2 is only available after submitting the correct Part 1 answer on the AoC website.
@@ -308,7 +308,7 @@ echo "Your pasted task text here" | ../.aoc-paste-task.sh <day> <language>
 ### Paste into an Existing Day
 
 ```bash
-# From the year root, e.g. into zig/day-3/task.txt
+# From the year root, e.g. into zig/day-3/task.md
 cd 2026
 ./.aoc-paste-task.sh 3 zig /path/to/task-content.txt
 

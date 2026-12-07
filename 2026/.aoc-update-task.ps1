@@ -1,4 +1,4 @@
-# Helper script to update task.txt with Part 2 after solving Part 1
+# Helper script to update task.md with Part 2 after solving Part 1
 # Usage: .\.aoc-update-task.ps1 <day> <language>
 
 param(
@@ -28,9 +28,9 @@ if (-not $Day -or -not $Language) {
 Usage: .\.aoc-update-task.ps1 <day> <language>
 
 Examples:
-  .\.aoc-update-task.ps1 5 zig      # Update zig/day-5/task.txt with Part 2
-  .\.aoc-update-task.ps1 5 csharp   # Update csharp/day-5/task.txt with Part 2
-  .\.aoc-update-task.ps1 5 go       # Update go/day-5/task.txt with Part 2
+  .\.aoc-update-task.ps1 5 zig      # Update zig/day-5/task.md with Part 2
+  .\.aoc-update-task.ps1 5 csharp   # Update csharp/day-5/task.md with Part 2
+  .\.aoc-update-task.ps1 5 go       # Update go/day-5/task.md with Part 2
 
 Run this after you've correctly solved Part 1 and Part 2 is available
 "@
@@ -58,9 +58,9 @@ if (Test-Path $FETCH_SCRIPT) {
     try {
         $task = & $FETCH_SCRIPT -Day $Day -Mode task2 2>$null
         if ($task) {
-            $taskFile = Join-Path $DAY_DIR "task.txt"
+            $taskFile = Join-Path $DAY_DIR "task.md"
             Set-Content -Path $taskFile -Value $task
-            Write-ColorOutput "✓ Updated $DAY_DIR\task.txt with Part 2" Green
+            Write-ColorOutput "✓ Updated $DAY_DIR\task.md with Part 2" Green
         }
         else {
             Write-ColorOutput "⚠ Could not fetch Part 2. Have you solved Part 1 yet?" Yellow
