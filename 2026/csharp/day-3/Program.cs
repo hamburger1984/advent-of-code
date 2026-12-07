@@ -28,35 +28,69 @@ static class Solution
 #if DEBUG
 static class Tests
 {
+    static readonly (string Input, string Expected)[] Part1Examples =
+    {
+(@"#...#
+.....
+.....
+.....
+#...#", "1"),
+(@".#..#
+.....
+.....
+.#..#
+.....", "1"),
+(@".....
+.....
+.##..
+.##..
+.....", "1"),
+(@"#.###
+.##.#
+##.##
+.#.#.
+.##.#", "1"),
+
+(@"", "2"),
+    };
+
+    static readonly (string Input, string Expected)[] Part2Examples =
+    {
+    };
+
     public static void RunTests()
     {
-        TestPart1();
-        TestPart2();
+        RunPart1Tests();
+        RunPart2Tests();
         Console.WriteLine("All tests passed!");
     }
 
-    static void TestPart1()
+    static void RunPart1Tests()
     {
-        const string input = @"TODO: Add example input";
-        const string expected = "TODO";
+        for (int i = 0; i < Part1Examples.Length; i++)
+        {
+            var input = Part1Examples[i].Input;
+            var expected = Part1Examples[i].Expected;
+            var result = Solution.Part1(input);
+            if (result != expected)
+                throw new Exception($"Part 1 test failed: expected '{expected}', got '{result}'");
 
-        var result = Solution.Part1(input);
-        if (result != expected)
-            throw new Exception($"Part 1 test failed: expected '{expected}', got '{result}'");
-
-        Console.WriteLine("✓ Part 1 test passed");
+            Console.WriteLine("✓ Part 1 test passed");
+        }
     }
 
-    static void TestPart2()
+    static void RunPart2Tests()
     {
-        const string input = @"TODO: Add example input";
-        const string expected = "TODO";
+        for (int i = 0; i < Part2Examples.Length; i++)
+        {
+            var input = Part2Examples[i].Input;
+            var expected = Part2Examples[i].Expected;
+            var result = Solution.Part2(input);
+            if (result != expected)
+                throw new Exception($"Part 2 test failed: expected '{expected}', got '{result}'");
 
-        var result = Solution.Part2(input);
-        if (result != expected)
-            throw new Exception($"Part 2 test failed: expected '{expected}', got '{result}'");
-
-        Console.WriteLine("✓ Part 2 test passed");
+            Console.WriteLine("✓ Part 2 test passed");
+        }
     }
 }
 #endif
