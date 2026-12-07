@@ -164,10 +164,10 @@ html_to_text() {
     # Simple HTML to text conversion
     # Removes HTML tags and decodes common entities
     # Also removes content before "--- Day" and footer content
+    perl -0777 -pe 's#</p>\s#</p>\n\n#g; s#</pre>\s#</pre>\n\n#g; s#</h[1-6][^>]*>\s#</h[1-6][^>]*>\n\n#g; s#</li>\s#</li>\n\n#g; s#<em>(.*?)</em>#_${1}_#gs; s#<i>(.*?)</i>#_${1}_#gs; s#<code>(.*?)</code>#`${1}`#gs; s#<pre>(.*?)</pre>#```\n${1}\n```#gs' | \
     sed 's/<[^>]*>//g' | \
-    sed 's/&lt;/</g; s/&gt;/>/g; s/&amp;/\&/g; s/&quot;/"/g; s/&#39;/'"'"'/g' | \
+    sed -e 's/&lt;/</g; s/&gt;/>/g; s/&amp;/\&/g; s/&quot;/"/g; s/&#39;/'"'"'/g' | \
     sed 's/^[[:space:]]*//; s/[[:space:]]*$//' | \
-    grep -v '^$' | \
     awk '
         /^--- Day [0-9]+:/ {
             flag=1
