@@ -9,7 +9,7 @@ From a brief conversation, you learn that the robot's job is to follow a long se
 The waypoints appear in a repeating pattern of six colors: _red_ (`r`), _orange_ (`o`), _yellow_ (`y`), _green_ (`g`), _blue_ (`b`), and _violet_ (`v`). The robot starts at a _red_ waypoint. So, the first few waypoints look like this:
 
 ```
-`roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv...`
+roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv...
 ```
 
 The robot has a _program_ (your puzzle input) which tells it which color of waypoint to go to next. The robot always goes to the very next waypoint of the indicated color. So, if the robot were at a _red_ waypoint, an instruction of `o` would cause it to travel a distance of `1` (to the waypoint directly in front of it), while an instruction of `r` would cause it to travel a distance of `6` before it found the next _red_ waypoint.
@@ -17,7 +17,7 @@ The robot has a _program_ (your puzzle input) which tells it which color of wayp
 For example, using `^` to mark the robot's current position, suppose the robot had a program of `obbvb`:
 
 ```
-`roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
+roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
 ^ initial robot position
 
 roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
@@ -34,7 +34,6 @@ roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
 
 roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
 ^ robot travels distance 5 to next blue waypoint
-`
 ```
 
 After these instructions, the robot has traveled a total distance of `_16_`.

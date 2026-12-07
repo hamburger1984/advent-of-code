@@ -21,7 +21,7 @@ You approach a group of Elves searching for the _contraptions, gizmos, and appar
 Maybe there's a faster way to find what they're looking for: identify the _three most common_ IDs in the list. For example:
 
 ```
-`57
+57
 57
 55
 57
@@ -42,9 +42,10 @@ Maybe there's a faster way to find what they're looking for: identify the _three
 43
 43
 76
-`
 ```
 
 In this list, the three most common IDs are `_76_`, `_57_`, and `_43_`. Surely, these are the IDs for the gizmos, contraptions, and apparatuses! (Multiplying these IDs together gives `_186276_`.)
 
 Analyze your list of IDs. _What do you get if you multiply together the three IDs which appear most often?_
+
+
