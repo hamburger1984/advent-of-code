@@ -63,6 +63,7 @@ cd csharp
 |-----|----|----|-------|
 | 1   | ✅ | ⬜ | ⬜     |
 | 2   | ✅ | ⬜ | ⬜     |
+| 3   | ✅ | ⬜ | ⬜     |
 
 Legend: ⬜ Not started | 🟡 Part 1 | ✅ Complete
 

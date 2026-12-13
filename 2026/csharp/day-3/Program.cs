@@ -19,6 +19,36 @@ static class Solution
         return index < bitmap.Length && bitmap[index];
     }
 
+    internal static bool IsTree(this bool[] bitmap, (int x, int y) point, int w)
+    {
+        var index = point.ToIndex(w); ;
+        return index >= 0 && index < bitmap.Length && bitmap[index];
+    }
+
+    internal static int ToIndex(this (int x, int y) point, int w)
+    {
+        return point.y * w + point.x;
+    }
+
+    internal static (int x, int y) ToPoint(this int index, int w)
+    {
+        return (index % w, index / w); ;
+    }
+
+    internal static bool OutOfBounds(this (int x, int y) point, int w, int h)
+    {
+        if (point.x < 0 || point.y < 0) return true;
+
+        if (point.x >= w || point.y >= h) return true;
+
+        return false;
+    }
+
+    internal static string Ordered(this int[] values)
+    {
+        return string.Join('_', values.Order().Select(i => i.ToString()));
+    }
+
     public static string Part1(string input)
     {
         var w = input.IndexOf('\n');
@@ -53,8 +83,55 @@ static class Solution
     }
     public static string Part2(string input)
     {
-        // TODO: Implement part 2
-        throw new NotImplementedException();
+        Console.WriteLine(input);
+
+        var w = input.IndexOf('\n');
+        var bitmap = input.Where(c => c == '.' || c == '#').Select(c => c == '#').ToArray();
+        var h = bitmap.Length / w;
+        Debug.Assert(w == h);
+
+        var treeIdx = new List<int>();
+
+        for (var i = 0; i < bitmap.Length; i++)
+        {
+            if (!bitmap[i]) continue;
+
+            treeIdx.Add(i);
+        }
+
+        var quads = new HashSet<string>();
+
+        for (var i = 0; i < treeIdx.Count - 1; i++)
+        {
+            var idx1 = treeIdx[i];
+            var p1 = idx1.ToPoint(w);
+
+            for (var j = i + 1; j < treeIdx.Count; j++)
+            {
+                var idx2 = treeIdx[j];
+                var p2 = idx2.ToPoint(w);
+
+                // dx, dy for coordinates of idx1 and idx2
+                var dx = idx2 % w - idx1 % w;
+                var dy = idx2 / w - idx1 / w;
+
+                var check1_1 = (x: p1.x + dy, y: p1.y - dx);
+                var check1_2 = (x: p2.x + dy, y: p2.y - dx);
+
+                if (!check1_1.OutOfBounds(w, h) && !check1_2.OutOfBounds(w, h) &&
+                    bitmap.IsTree(check1_1, w) && bitmap.IsTree(check1_2, w))
+                {
+                    quads.Add(Ordered([idx1, idx2, check1_1.ToIndex(w), check1_2.ToIndex(w)]));
+                }
+            }
+        }
+
+        // iterate over all edges
+        // 1. find distance and direction
+        // 2. check, if in any 90° direction from both start and end there is another tree
+        // 3. deduplicate, because we will find the same square from all the edges
+
+        return quads.Count.ToString();
     }
 }
 
@@ -64,43 +141,38 @@ static class Tests
 {
     static readonly (string Input, string Expected)[] Part1Examples =
     {
-        // 1
+        // 1 - 4
 (@"#...#
 .....
 .....
 .....
 #...#", "1"),
-// 2
 (@".#..#
 .....
 .....
 .#..#
 .....", "1"),
-// 3
 (@".....
 .....
 .##..
 .##..
 .....", "1"),
-// 4
 (@"#.###
 .##.#
 ##.##
 .#.#.
 .##.#", "1"),
 
-// 5
+// 5 - 8
 (@"#..#
 .##.
 .##.
 #..#", "2"),
-// 6
 (@"#...#
 .....
 ..#.#
 .....
 #.#.#","2"),
-// 7
 (@"#...#..
 .......
 ..#...#
@@ -108,7 +180,6 @@ static class Tests
 #...#..
 .......
 ..#...#","2"),
-// 8
 (@".##..
 .##.#
 .....
@@ -132,7 +203,55 @@ static class Tests
 
     static readonly (string Input, string Expected)[] Part2Examples =
     {
-    };
+(@"#...#
+.....
+.....
+.....
+#...#", "1"),
+(@".#...
+....#
+.....
+#....
+...#.", "1"),
+(@"..#..
+.....
+#...#
+.....
+..#..", "1"),
+(@"....#..
+.......
+#......
+.......
+......#
+.......
+..#....", "1"),
+(@"#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#", "6"),
+(@"..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..", "6"),
+(@"#.###
+.##.#
+##.##
+.#.#.
+.##.#", "5"),
+(@"#######
+#######
+#######
+#######
+#######
+#######
+#######", "196")
+};
 
     public static void RunTests()
     {
@@ -163,9 +282,11 @@ static class Tests
             var expected = Part2Examples[i].Expected;
             var result = Solution.Part2(input);
             if (result != expected)
+            {
                 throw new Exception($"Part 2 test failed: expected '{expected}', got '{result}'");
+            }
 
-            Console.WriteLine("✓ Part 2 test passed");
+            Console.WriteLine($"✓ Part 2.{i + 1} test passed");
         }
     }
 }
