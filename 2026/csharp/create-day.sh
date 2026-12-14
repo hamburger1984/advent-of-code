@@ -28,10 +28,12 @@ cp -r template "$DAY_DIR"
 mv "$DAY_DIR/Day.csproj" "$DAY_DIR/Day${DAY}.csproj"
 
 # Add to solution, if not already there
+ADDED_TO_SOLUTION=1
 if dotnet sln list 2>/dev/null | grep -q "Day${DAY}.csproj"; then
     echo "✓ Day${DAY} project already in solution"
-else
-    dotnet sln add "$DAY_DIR/Day${DAY}.csproj"
+elif ! dotnet sln add "$DAY_DIR/Day${DAY}.csproj"; then
+    ADDED_TO_SOLUTION=0
+    echo "⚠ Failed to add $DAY_DIR/Day${DAY}.csproj to solution" >&2
 fi
 
 # Fetch input and task if requested, or use pasted task content
@@ -98,7 +100,11 @@ elif [ "$FETCH_DATA" = "--fetch" ]; then
 fi
 
 echo ""
-echo "Done! $DAY_DIR created and added to solution"
+if [ "$ADDED_TO_SOLUTION" = "1" ]; then
+    echo "Done! $DAY_DIR created and added to solution"
+else
+    echo "Done! $DAY_DIR created, but NOT added to solution"
+fi
 [ -z "$TASK_FILE" ] && [ -z "$FETCH_DATA" ] && echo "  Edit $DAY_DIR/input.txt and $DAY_DIR/task.md"
 echo ""
 echo "To run:"
