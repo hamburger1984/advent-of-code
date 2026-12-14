@@ -42,6 +42,42 @@ So, in this example, the total number of instructions required to produce every 
 Figure out the fewest number of instructions required to reprint each barcode in the list. _What is the total number of required instructions?_
 
 
-To begin, get your puzzle input.
+Your puzzle answer was `8066`.The first half of this puzzle is complete! It provides one gold star: *
+
+
+
+--- Part Two ---
+
+You give the Elves the barcode printer instructions, but there seems to have been a miscommunication. That document they gave you wasn't a list of barcodes - it was _one barcode_. They aren't sure how all the random newlines got in there.
+
+Start by removing all of the newlines in your document; this will leave you with the actual, very long barcode that needs reprinting. For example, suppose you were originally given this document:
+
+```
+rro??
+?g
+?g???
+??r?????
+??g?
+??
+yy?v?o
+???v
+b?g??
+?y??v?or
+????r?o
+??
+?????
+?r??v?r
+```
+
+Removing the extra whitespace leaves you with this long barcode:
+
+```
+rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r
+```
+
+You still need to find the shortest sequence of instructions which causes the printer to eventually produce the barcode. In this example, this requires a minimum of `_16_` instructions, such as `rrovbrgogryybvro`.
+
+_What is the fewest number of instructions required to reprint the single giant barcode?_
+
 
 Answer:

@@ -11,7 +11,7 @@ Console.WriteLine($"Part 2: {Solution.Part2(input)}");
 
 static class Solution
 {
-    public static string Part1(string input)
+    public static string Part1_bad(string input)
     {
         var sum = 0;
 
@@ -27,7 +27,7 @@ static class Solution
             if (distinct.Length <= 1 || specified <= 1)
             {
                 count = 1;
-                Console.Write("Just One");
+                //Console.Write("Just One");
             }
             else
             {
@@ -39,10 +39,18 @@ static class Solution
                 if (count <= 0) throw new Exception($"Could not find a pattern for {input}");
             }
 
-            Console.WriteLine($"\n {count}");
+            //Console.WriteLine($"\n {count}");
             sum += count;
         }
 
+        return sum.ToString();
+    }
+
+    public static string Part1(string input)
+    {
+        var sum = 0;
+        foreach (var line in input.Split('\n'))
+            sum += FindShortestPatternLength(line);
         return sum.ToString();
     }
 
@@ -50,9 +58,11 @@ static class Solution
     {
         if (input.Length == pattern.Length)
         {
-            if (Matches(input, pattern))
+            var m = Matches(input, pattern);
+
+            if (m.full)
             {
-                Console.Write($" {pattern.Length}-{pattern}");
+                //Console.Write($" {pattern.Length}-{pattern}");
                 return pattern.Length;
             }
             return -1;
@@ -67,9 +77,11 @@ static class Solution
         {
             var nextPattern = pattern + c;
 
-            if (Matches(input, nextPattern))
+            var m = Matches(input, nextPattern);
+
+            if (m.full)
             {
-                Console.Write($" {nextPattern.Length}-{nextPattern}");
+                //Console.Write($" {nextPattern.Length}-{nextPattern}");
 
                 // we don't need to check for other chars - we could only get longer.
                 return nextPattern.Length;
@@ -88,24 +100,126 @@ static class Solution
 
     public static string Part2(string input)
     {
-        // TODO: Implement part 2
-        throw new NotImplementedException();
+        input = string.Join("", input.Split('\n')).Trim();
+        return FindShortestPatternLength(input).ToString();
     }
 
-    private static bool Matches(ReadOnlySpan<char> input, string pattern)
+    private static int FindShortestPatternLength(string input)
+    {
+        // similar to line-wrapping, choose a number n (1..input.length)
+        //   pattern = input.substring(0,n)
+        //   iterate over input(n..)
+        //      pattern(i%pattern.length) == ? && input(i) != ? -> pattern = input
+        //      pattern(i%pattern.length) != input(i) -> broken, if input(i) != ?
+
+        for (var n = 1; n <= input.Length; n++)
+        {
+            var pattern = input[0..n].ToCharArray();
+            var foundMismatch = false;
+
+            for (var i = n; i < input.Length; i++)
+            {
+                // don't care in pattern
+                if (pattern[i % n] == '?')
+                {
+                    // do we have to "specify" it now?
+                    if (input[i] != '?') pattern[i % n] = input[i];
+                    continue;
+                }
+
+                if (input[i] == '?') continue;
+
+                if (input[i] != pattern[i % n])
+                { foundMismatch = true; break; }
+            }
+
+            if (!foundMismatch) { return n; }
+        }
+        throw new Exception($"Failed to find a pattern!\n{input}");
+    }
+
+    public static string Part2_bad(string input)
+    {
+        input = input.Replace("\n", string.Empty).Trim();
+
+        Console.WriteLine($"---- {input} ----");
+
+        var wildcards = input.Count('?');
+        var distinct = input.ToArray().Where(c => c != '?').Distinct().ToArray();
+        var specified = input.Length - wildcards;
+        var count = 0;
+
+        if (distinct.Length <= 1 || specified <= 1)
+        {
+            count = 1;
+            Console.Write("Just One");
+        }
+        else
+        {
+            // !!! Remodel this to go from recursion and depth-first to loop and breadth-first !!!
+            //     ...also we can probable become better than just iterate-all-possibilities
+            var nextPatterns = new Queue<string>();
+
+            if (input[0] != '?')
+            {
+                nextPatterns.Enqueue(input[0].ToString());
+            }
+            else
+            {
+                foreach (var c in distinct)
+                    nextPatterns.Enqueue(c.ToString());
+            }
+
+            var maxLength = 0;
+            do
+            {
+                var pattern = nextPatterns.Dequeue();
+                if (maxLength < pattern.Length)
+                {
+                    maxLength = pattern.Length;
+                    Console.Write($"{maxLength}.");
+                }
+
+                var (fullMatch, prefixMatch) = Matches(input, pattern);
+
+                if (fullMatch) { count = pattern.Length; break; }
+
+                if (!prefixMatch) continue;
+
+                if (pattern.Length == input.Length) continue;
+
+                if (input[pattern.Length] == '?')
+                {
+                    foreach (var c in distinct)
+                        nextPatterns.Enqueue(pattern + c);
+                }
+                else
+                {
+                    nextPatterns.Enqueue(pattern + input[pattern.Length]);
+                }
+            } while (nextPatterns.Count != 0);
+
+            if (count <= 0) throw new Exception($"Could not find a pattern for {input}");
+        }
+
+        Console.WriteLine($"\n {count}");
+        return count.ToString();
+    }
+
+    private static (bool full, bool prefix) Matches(ReadOnlySpan<char> input, string pattern)
     {
         int i = 0;
 
         foreach (var c in input)
         {
-            var d = pattern[i];
+            var d = pattern[i % pattern.Length];
 
-            if (c != '?' && c != d) return false;
+            if (c != '?' && c != d) return (false, i >= pattern.Length);
 
-            i = (i + 1) % pattern.Length;
+            i++;
         }
 
-        return true;
+        return (true, true);
     }
 }
 
@@ -134,6 +248,20 @@ o??v???y
 
     static readonly (string Input, string Expected)[] Part2Examples =
     {
+        (@"rro??
+?g
+?g???
+??r?????
+??g?
+??
+yy?v?o
+???v
+b?g??
+?y??v?or
+????r?o
+??
+?????
+?r??v?r", "16")
     };
 
     public static void RunTests()
