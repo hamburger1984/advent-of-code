@@ -51,9 +51,9 @@ static class Tests
             var expected = Part1Examples[i].Expected;
             var result = Solution.Part1(input);
             if (result != expected)
-                throw new Exception($"Part 1 test failed: expected '{expected}', got '{result}'");
+                throw new Exception($"Part 1.{i+1} test failed: expected '{expected}', got '{result}'");
 
-            Console.WriteLine("✓ Part 1 test passed");
+            Console.WriteLine($"✓ Part 1.{i+1} test passed");
         }
     }
 
@@ -65,9 +65,9 @@ static class Tests
             var expected = Part2Examples[i].Expected;
             var result = Solution.Part2(input);
             if (result != expected)
-                throw new Exception($"Part 2 test failed: expected '{expected}', got '{result}'");
+                throw new Exception($"Part 2.{i+1} test failed: expected '{expected}', got '{result}'");
 
-            Console.WriteLine("✓ Part 2 test passed");
+            Console.WriteLine($"✓ Part 2.{i+1} test passed");
         }
     }
 }
